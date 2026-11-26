@@ -58,8 +58,9 @@ html.dark {
   --color-link: #60a5fa;
   --color-link-hover: #93c5fd;
 
-  /* header keeps brand blue (#0f4c81); footer is two steps up the slate
+  /* header steps to blue-950 (#172554); footer is two steps up the slate
      ramp (#334155) so it reads as a distinct bar, not the page bg (#0f172a) */
+  --color-header: #172554; /* Tailwind blue-950 */
   --color-footer: #334155;
 
   --color-code-bg: #0b1120;
@@ -164,15 +165,13 @@ main {
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .astro-code,
-  .astro-code span {
-    color: var(--shiki-dark) !important;
-    background-color: var(--shiki-dark-bg) !important;
-    font-style: var(--shiki-dark-font-style) !important;
-    font-weight: var(--shiki-dark-font-weight) !important;
-    text-decoration: var(--shiki-dark-text-decoration) !important;
-  }
+html.dark .astro-code,
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
 }
 
 /* ============================================================
