@@ -46,28 +46,34 @@
 }
 
 html.dark {
-  --color-bg: #0f172a;
-  --color-surface: #1e293b;
-  --color-surface-elevated: #334155;
+  --color-bg: #0c1424;
+  --color-surface: #13203a;
+  --color-surface-elevated: #1a2b4d;
 
-  --color-text: #e2e8f0;
-  --color-text-muted: #94a3b8;
+  --color-text: #d9e2f2;
+  --color-text-muted: #8fa0c2;
 
-  --color-border: #334155;
+  --color-border: #233a63;
 
   --color-link: #60a5fa;
   --color-link-hover: #93c5fd;
 
-  /* header keeps brand blue (#0f4c81); footer is two steps up the slate
-     ramp (#334155) so it reads as a distinct bar, not the page bg (#0f172a) */
-  --color-footer: #334155;
+  /* Deep-sea ramp: header merges with page bg (#0c1424); footer (#13203a)
+     sits one step above bg for a subtle bar. Coral (#ff6b57) is the accent
+     contrast against this blue-violet stack — not a third neutral chrome. */
+  --color-header: #0c1424;
+  --color-header-text: #d9e2f2;
+  --color-footer: #13203a;
+  --color-footer-text: #8fa0c2;
+  --color-footer-link: #a8b8d4;
+  --color-accent: #ff6b57;
 
-  --color-code-bg: #0b1120;
-  --color-code-text: #e2e8f0;
+  --color-code-bg: #0a101c;
+  --color-code-text: #d9e2f2;
 
-  --color-heading: #f1f5f9;
-  --color-heading-accent: #93c5fd;
-  --color-heading-warm: #fca5a5;
+  --color-heading: #d9e2f2;
+  --color-heading-accent: #ff8a7a;
+  --color-heading-warm: #ff6b57;
 }
 
 /* ============================================================

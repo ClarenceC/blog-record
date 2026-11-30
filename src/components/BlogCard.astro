@@ -15,25 +15,25 @@ console.log("id:", id, frontmatter);
     <div class="md:w-4/5 lg:w-4/5 xl:w-4/5">
       <div>
         <p
-          class="font-mono text-xs font-bold tracking-wider uppercase dark:text-gray-500 text-[var(--color-text-muted)]"
+          class="font-mono text-xs font-bold tracking-wider uppercase text-[var(--color-text-muted)]"
         >
           {formatDate(new Date(pubDate))}
         </p>
         <h3
-          class="mt-2 mb-2 text-2xl leading-tight font-bold text-gray-900 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400 line-clamp-2"
+          class="mt-2 mb-2 text-2xl leading-tight font-bold text-[var(--color-text)] transition-colors group-hover:text-[var(--color-link)] line-clamp-2"
         >
           {title}
         </h3>
       </div>
       <p
-        class="line-clamp-2 overflow-hidden text-[13px] md:text-base leading-relaxed text-gray-600 dark:text-gray-400"
+        class="line-clamp-2 overflow-hidden text-[13px] md:text-base leading-relaxed text-[var(--color-text-muted)]"
       >
         {description}
       </p>
     </div>
   </a>
   <div
-    class="mt-12 block border-b border-gray-100 group-last:border-0 dark:border-gray-800"
+    class="mt-12 block border-b border-[var(--color-border)] group-last:border-0"
   >
   </div>
 </article>
