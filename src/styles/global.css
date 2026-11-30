@@ -24,8 +24,8 @@
   --color-border: #e2e8f0;
 
   /* interactive */
-  --color-link: #c2410c;
-  --color-link-hover: #9a3412;
+  --color-link: #117cee;
+  --color-link-hover: #1d4ed8;
 
   /* chrome (header / footer / accent) — kept distinct from --color-bg */
   --color-header: #0f4c81;
@@ -55,8 +55,8 @@ html.dark {
 
   --color-border: #233a63;
 
-  --color-link: #ff6b57;
-  --color-link-hover: #ff8a7a;
+  --color-link: #60a5fa;
+  --color-link-hover: #93c5fd;
 
   /* Deep-sea ramp: header merges with page bg (#0c1424); footer (#13203a)
      sits one step above bg for a subtle bar. Coral (#ff6b57) is the accent
