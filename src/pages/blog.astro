@@ -10,7 +10,6 @@ const posts = (await getCollection("blog")).sort(
 
 <BaseLayout
   pageTitle="博客"
-  showHeading={false}
   description="fe2x 的全部文章，按发布时间从新到旧排列。"
 >
   <BlogList posts={posts} />

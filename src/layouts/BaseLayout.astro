@@ -5,8 +5,6 @@ import "../styles/global.css";
 
 // Analytics
 import GA from "../components/analytics/GA.astro";
-import GTMBody from "../components/analytics/GTMBody.astro";
-import GTMHead from "../components/analytics/GTMHead.astro";
 import { SITE } from "../consts";
 
 const {
@@ -16,13 +14,22 @@ const {
   noindex = false,
   showHeading = true,
   narrow = false,
+  ogType = "website",
+  publishedTime,
+  author,
+  tags = [],
+  structuredData,
 } = Astro.props;
 
 const resolvedDescription = description.trim() || SITE.description;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = image ? new URL(image, Astro.site).href : undefined;
+const hasCustomImage = Boolean(image);
+const ogImage = new URL(image || "/apple-touch-icon.png", Astro.site).href;
 const resolvedTitle = pageTitle ? `${pageTitle} · ${SITE.name}` : SITE.title;
 const rssURL = new URL("/rss.xml", Astro.site).href;
+const structuredDataJson = structuredData
+  ? JSON.stringify(structuredData).replace(/</g, "\\u003c")
+  : "";
 ---
 
 <html lang="zh-CN">
@@ -43,19 +50,37 @@ const rssURL = new URL("/rss.xml", Astro.site).href;
     <link rel="canonical" href={canonicalURL} />
     {noindex && <meta name="robots" content="noindex" />}
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={resolvedTitle} />
     <meta property="og:description" content={resolvedDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content={pageTitle || SITE.title} />
     {
-      ogImage && <meta property="og:image" content={ogImage} />
+      publishedTime && (
+        <meta property="article:published_time" content={publishedTime} />
+      )
     }
+    {author && <meta property="article:author" content={author} />}
+    {tags.map((tag: string) => <meta property="article:tag" content={tag} />)}
 
-    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    <meta
+      name="twitter:card"
+      content={hasCustomImage ? "summary_large_image" : "summary"}
+    />
     <meta name="twitter:title" content={resolvedTitle} />
     <meta name="twitter:description" content={resolvedDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={pageTitle || SITE.title} />
+    {author && <meta name="author" content={author} />}
     {
-      ogImage && <meta name="twitter:image" content={ogImage} />
+      structuredData && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={structuredDataJson}
+        />
+      )
     }
 
     <link
@@ -66,10 +91,8 @@ const rssURL = new URL("/rss.xml", Astro.site).href;
     />
 
     <GA />
-    <GTMHead />
   </head>
   <body>
-    <GTMBody />
     <Header />
     <main class:list={["w-full", { "main-narrow": narrow }]}>
       <section>

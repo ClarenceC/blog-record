@@ -1,10 +1,8 @@
 ---
 import { Image } from "astro:assets";
 import avatorImage from "../images/avatar.jpg";
-import Hamburger from "./Hamburger.astro";
 import Navigation from "./Navigation.astro";
 import ThemeIcon from "./ThemeIcon.astro";
-import { Menu } from "lucide-preact";
 
 import GithubSvg from "../images/svg/github.astro";
 ---
@@ -26,33 +24,14 @@ import GithubSvg from "../images/svg/github.astro";
     align-items: center;
     justify-content: space-between;
   }
-  nav {
+  .header-actions,
+  .header-tools {
     display: flex;
     align-items: center;
   }
-  .mobile-menu {
-    display: none;
-    position: fixed;
-    top: 4.6875rem;
-    left: 0;
-    right: 0;
-    background: var(--color-header);
-    padding: 1rem;
-    z-index: 1000;
-  }
-  .mobile-menu.active {
-    display: block;
-  }
-  .mobile-menu a {
-    display: block;
-    color: var(--color-header-text);
-    padding: 0.5rem 0;
-    text-decoration: none;
-    font-size: 1rem;
-    text-transform: uppercase;
-  }
-  .mobile-menu a:hover {
-    background-color: var(--color-accent);
+  .header-tools {
+    gap: 0.75rem;
+    margin-inline-start: 1.25rem;
   }
   .github-link {
     display: flex;
@@ -68,55 +47,25 @@ import GithubSvg from "../images/svg/github.astro";
         <Image
           class="rounded-full"
           src={avatorImage}
-          alt="avator"
+          alt="返回 fe2x 首页"
           width="36"
           height="36"
           loading="eager"
         />
       </a>
     </div>
-    <div class="flex items-center">
-      <nav class="mr-5">
-        <Navigation />
-      </nav>
-      <ThemeIcon class="ml-5" />
-      <a
-        class="github-link ml-3 my-auto"
-        href="https://github.com/ClarenceC"
-        aria-label="GitHub"
-      >
-        <GithubSvg />
-      </a>
-      <div class="md:hidden flex items-center">
-        <button id="mobileMenuButton" class="ml-3">
-          <Menu strokeWidth={1.5} />
-        </button>
+    <div class="header-actions">
+      <Navigation />
+      <div class="header-tools">
+        <ThemeIcon />
+        <a
+          class="github-link"
+          href="https://github.com/ClarenceC"
+          aria-label="GitHub"
+        >
+          <GithubSvg />
+        </a>
       </div>
     </div>
   </div>
-  <div id="mobileMenu" class="mobile-menu">
-    <a href="/">Home</a>
-    <a href="/blog/">Blog</a>
-    <a href="/about/">About</a>
-    <a href="/tags/">Tags</a>
-  </div>
 </header>
-
-<script>
-  const mobileMenuButton = document.getElementById("mobileMenuButton");
-  const mobileMenu = document.getElementById("mobileMenu");
-
-  mobileMenuButton?.addEventListener("click", () => {
-    mobileMenu?.classList.toggle("active");
-  });
-
-  // Close menu when clicking outside
-  document.addEventListener("click", (event) => {
-    if (
-      !mobileMenuButton?.contains(event.target as Node) &&
-      !mobileMenu?.contains(event.target as Node)
-    ) {
-      mobileMenu?.classList.remove("active");
-    }
-  });
-</script>

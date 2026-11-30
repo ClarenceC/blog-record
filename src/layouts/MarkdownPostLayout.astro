@@ -10,8 +10,14 @@ import {
 } from "lucide-preact";
 import { formatDate } from "../utils/date";
 
-const { frontmatter, headings = [], words, minutesRead, prev = null, next = null } =
-  Astro.props;
+const {
+  frontmatter,
+  headings = [],
+  words,
+  minutesRead,
+  prev = null,
+  next = null,
+} = Astro.props;
 const readMinutes = Math.max(1, Math.round(Number(minutesRead) || 1));
 const description = frontmatter.description?.trim() ?? "";
 const imageUrl = frontmatter.image?.url?.trim() ?? "";
@@ -21,11 +27,40 @@ const toc = headings
   .map((heading) => ({
     depth: heading.depth,
     slug: heading.slug,
-    text: heading.text.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(),
+    text: heading.text
+      .replace(/<[^>]+>/g, "")
+      .replace(/\s+/g, " ")
+      .trim(),
   }))
-  .filter((heading) => heading.text && heading.slug && heading.text !== pageTitle);
+  .filter(
+    (heading) => heading.text && heading.slug && heading.text !== pageTitle,
+  );
 const showToc = toc.length >= 2;
-const tocMinDepth = showToc ? Math.min(...toc.map((heading) => heading.depth)) : 2;
+const tocMinDepth = showToc
+  ? Math.min(...toc.map((heading) => heading.depth))
+  : 2;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
+const schemaImage = new URL(imageUrl || "/apple-touch-icon.png", Astro.site)
+  .href;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: pageTitle,
+  description: description || undefined,
+  image: schemaImage,
+  datePublished: frontmatter.pubDate.toISOString(),
+  author: {
+    "@type": "Person",
+    name: frontmatter.author,
+  },
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": canonicalURL,
+  },
+  keywords: frontmatter.tags,
+  wordCount: Number(words) || undefined,
+  inLanguage: "zh-CN",
+};
 ---
 
 <style is:global>
@@ -35,8 +70,9 @@ const tocMinDepth = showToc ? Math.min(...toc.map((heading) => heading.depth)) :
     --md-link: #576b95;
     --md-quote: #5b5b5b;
     --md-quote-mark: #9e9e9e;
-    --md-font: Optima-Regular, Optima, PingFangSC-light, PingFangTC-light,
-      "PingFang SC", Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+    --md-font:
+      Optima-Regular, Optima, PingFangSC-light, PingFangTC-light, "PingFang SC",
+      Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
 
     color: var(--md-text);
     font-family: var(--md-font);
@@ -289,6 +325,11 @@ const tocMinDepth = showToc ? Math.min(...toc.map((heading) => heading.depth)) :
   description={description}
   image={imageUrl}
   narrow
+  ogType="article"
+  publishedTime={frontmatter.pubDate.toISOString()}
+  author={frontmatter.author}
+  tags={frontmatter.tags}
+  structuredData={structuredData}
 >
   <article class="w-full">
     <div class="post-meta">
@@ -306,14 +347,24 @@ const tocMinDepth = showToc ? Math.min(...toc.map((heading) => heading.depth)) :
       </span>
     </div>
     <section class="md:mx-2 leading-[1.9]">
-      {description && <p><em>{description}</em></p>}
+      {
+        description && (
+          <p>
+            <em>{description}</em>
+          </p>
+        )
+      }
       {
         imageUrl && (
           <img
-            class="my-4"
+            class="post-cover my-4"
             src={imageUrl}
-            width="100%"
+            width="1200"
+            height="630"
             alt={frontmatter.image.alt}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
           />
         )
       }
@@ -321,17 +372,17 @@ const tocMinDepth = showToc ? Math.min(...toc.map((heading) => heading.depth)) :
         showToc && (
           <nav class="toc" aria-label="目录">
             <div class="toc-inner">
-              <p class="toc-label" aria-hidden="true">目录</p>
+              <p class="toc-label" aria-hidden="true">
+                目录
+              </p>
               <ol class="toc-list">
-                {
-                  toc.map((heading) => (
-                    <li
-                      style={`--toc-indent: ${(heading.depth - tocMinDepth) * 0.85}rem`}
-                    >
-                      <a href={`#${heading.slug}`}>{heading.text}</a>
-                    </li>
-                  ))
-                }
+                {toc.map((heading) => (
+                  <li
+                    style={`--toc-indent: ${(heading.depth - tocMinDepth) * 0.85}rem`}
+                  >
+                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                  </li>
+                ))}
               </ol>
             </div>
           </nav>
@@ -471,6 +522,12 @@ const tocMinDepth = showToc ? Math.min(...toc.map((heading) => heading.depth)) :
     flex: none;
   }
 
+  .post-cover {
+    width: 100%;
+    aspect-ratio: 40 / 21;
+    object-fit: cover;
+  }
+
   .toc {
     margin: 14px 0 26px;
   }
@@ -566,7 +623,8 @@ const tocMinDepth = showToc ? Math.min(...toc.map((heading) => heading.depth)) :
   }
 
   .tag {
-    border: 1px solid color-mix(in srgb, var(--color-text-muted) 28%, transparent);
+    border: 1px solid
+      color-mix(in srgb, var(--color-text-muted) 28%, transparent);
     border-radius: 999px;
     padding: 1px 8px;
     color: var(--color-text-muted);

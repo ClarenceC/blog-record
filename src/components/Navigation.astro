@@ -1,35 +1,158 @@
 ---
+import { Menu } from "lucide-preact";
 
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/blog/", label: "Blog" },
+  { href: "/about/", label: "About" },
+  { href: "/tags/", label: "Tags" },
+];
+const currentPath = Astro.url.pathname;
 ---
 
+<nav class="site-nav" aria-label="主导航">
+  <button
+    id="mobileMenuButton"
+    class="menu-button"
+    type="button"
+    aria-controls="siteMenu"
+    aria-expanded="false"
+    aria-label="打开主菜单"
+  >
+    <Menu aria-hidden="true" strokeWidth={1.5} />
+  </button>
+  <ul id="siteMenu" class="nav-links">
+    {
+      links.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            aria-current={currentPath === href ? "page" : undefined}
+          >
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
 <style>
+  .site-nav {
+    display: flex;
+    align-items: center;
+  }
+
+  .menu-button {
+    display: none;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.625rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-header-text);
+    cursor: pointer;
+  }
+
+  .menu-button:focus-visible,
+  .nav-links a:focus-visible {
+    outline: 2px solid var(--color-header-text);
+    outline-offset: 2px;
+  }
+
   .nav-links {
     display: flex;
     align-items: center;
-    margin-right: 1rem;
+    gap: 1.125rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .nav-links a {
     display: block;
-    text-align: center;
-    padding: 10px 0;
-    text-decoration: none;
+    padding: 0.625rem 0;
+    color: var(--color-header-text);
     font-size: 1rem;
-    /* font-weight: bold; */
-    text-transform: uppercase;
-    margin-left: 1.2rem;
-    color: #fff;
+    text-decoration: none;
   }
 
-  .nav-links a:hover,
-  .nav-links a:focus {
-    background-color: #ff9776;
+  .nav-links a:hover {
+    color: var(--color-accent);
+  }
+
+  .nav-links a[aria-current="page"] {
+    border-bottom: 2px solid currentColor;
+  }
+
+  @media (max-width: 767px) {
+    .menu-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 4.6875rem;
+      right: 0;
+      left: 0;
+      max-height: calc(100dvh - 4.6875rem);
+      padding: 0.5rem 1.5rem 1rem;
+      overflow: auto;
+      background: var(--color-header);
+    }
+
+    .nav-links.is-open {
+      display: block;
+    }
+
+    .nav-links a {
+      min-height: 2.75rem;
+      padding: 0.75rem 0;
+    }
+
+    .nav-links a[aria-current="page"] {
+      border-bottom: 0;
+      border-left: 3px solid currentColor;
+      padding-left: 0.75rem;
+    }
   }
 </style>
 
-<div class="md:flex md:gap-x-4 hidden">
-  <a class="block text-white text-center py-[10px]" href="/">Home</a>
-  <a class="block text-white text-center py-[10px]" href="/blog/">Blog</a>
-  <a class="block text-white text-center py-[10px]" href="/about/">About</a>
-  <a class="block text-white text-center py-[10px]" href="/tags/">Tags</a>
-</div>
+<script>
+  const nav = document.querySelector<HTMLElement>(".site-nav");
+  const button = nav?.querySelector<HTMLButtonElement>(".menu-button");
+  const menu = nav?.querySelector<HTMLElement>(".nav-links");
+  const desktop = window.matchMedia("(min-width: 768px)");
+
+  const setOpen = (open: boolean) => {
+    menu?.classList.toggle("is-open", open);
+    button?.setAttribute("aria-expanded", String(open));
+    button?.setAttribute("aria-label", open ? "关闭主菜单" : "打开主菜单");
+  };
+
+  button?.addEventListener("click", () => {
+    setOpen(button.getAttribute("aria-expanded") !== "true");
+  });
+
+  document.addEventListener("click", (event) => {
+    if (nav && !nav.contains(event.target as Node)) setOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      button?.getAttribute("aria-expanded") === "true"
+    ) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+
+  desktop.addEventListener("change", (event) => {
+    if (event.matches) setOpen(false);
+  });
+</script>
