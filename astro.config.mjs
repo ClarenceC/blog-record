@@ -16,7 +16,7 @@ export default defineConfig({
       // including when the toggle disagrees with the system theme.
       themes: {
         light: "github-light",
-        dark: "dracula",
+        dark: "github-dark",
       },
       defaultColor: false,
     },
