@@ -65,11 +65,11 @@ const structuredData = {
 
 <style is:global>
   .markdown {
-    --md-text: #3f3f3f;
-    --md-strong: #ff3502;
-    --md-link: #576b95;
-    --md-quote: #5b5b5b;
-    --md-quote-mark: #9e9e9e;
+    --md-text: var(--color-text);
+    --md-strong: var(--color-text);
+    --md-link: var(--color-link);
+    --md-quote: var(--color-text-muted);
+    --md-quote-mark: var(--color-border);
     --md-font:
       Optima-Regular, Optima, PingFangSC-light, PingFangTC-light, "PingFang SC",
       Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
@@ -84,8 +84,8 @@ const structuredData = {
 
   html.dark .markdown {
     --md-text: var(--color-text);
-    --md-strong: #ff7a59;
-    --md-link: #9eb4d8;
+    --md-strong: var(--color-text);
+    --md-link: var(--color-link);
     --md-quote: var(--color-text-muted);
     --md-quote-mark: var(--color-border);
   }
