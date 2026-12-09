@@ -1,5 +1,5 @@
 ---
-title: node-sass安装遇到的问题
+title: node-sass 安装报错怎么办？node-gyp 依赖与下载卡住
 pubDate: 2017-07-08
 categories: ops
 tags: ["工具"]

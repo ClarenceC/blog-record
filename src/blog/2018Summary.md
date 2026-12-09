@@ -1,5 +1,5 @@
 ---
-title: "2018总结 寒冬将至，快速前行"
+title: "2018 年终总结：寒冬将至，快速前行"
 pubDate: 2018-12-27
 categories: "感想"
 image:

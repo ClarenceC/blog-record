@@ -1,5 +1,5 @@
 ---
-title: BFC 块格式化上下文
+title: CSS BFC 是什么？触发方式、清除浮动与外边距折叠
 pubDate: 2020-02-26
 categories: CSS
 tags: ["CSS"]

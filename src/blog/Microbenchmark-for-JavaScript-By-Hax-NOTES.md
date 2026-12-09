@@ -1,5 +1,5 @@
 ---
-title: JavaScript 微基准测试笔记
+title: 别猜，去测：JavaScript 微基准测试（Microbenchmark）笔记
 pubDate: 2018-02-04
 tags: ["JavaScript"]
 categories: JavaScript

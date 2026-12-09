@@ -1,5 +1,5 @@
 ---
-title: JavaScript中reduce()方法不完全指南
+title: JavaScript reduce() 怎么用？参数图解与 forEach、map 对比
 pubDate: 2017-07-05
 categories: JavaScript
 tags: ["JavaScript"]

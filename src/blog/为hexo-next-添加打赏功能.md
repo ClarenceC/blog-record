@@ -1,5 +1,5 @@
 ---
-title: 为hexo next 添加打赏功能
+title: Hexo Next 主题添加打赏功能：配置微信、支付宝收款码
 pubDate: 2017-08-03
 categories: ops
 tags: ['工具']
