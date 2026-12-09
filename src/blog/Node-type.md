@@ -1,5 +1,5 @@
 ---
-title: DOM Node 类型
+title: DOM nodeType 速查：12 种节点类型、判断与节点操作
 pubDate: 2017-11-22
 categories: Javascript
 tags: ["JavaScript"]

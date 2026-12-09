@@ -1,5 +1,5 @@
 ---
-title: 什么是 DOM
+title: DOM 是什么？节点类型、DOM Level 与事件详解
 pubDate: 2018-06-25
 tags: ['JavaScript']
 image: 

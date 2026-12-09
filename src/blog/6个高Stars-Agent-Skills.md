@@ -1,5 +1,5 @@
 ---
-title: 6 个高 stars 的 skills
+title: 6 个高星 Agent Skills 实测：逆向分流、跨模型审查、去 AI 味
 pubDate: 2026-10-14
 categories: AI
 tags: ["AI", "Skills"]

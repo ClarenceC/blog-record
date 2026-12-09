@@ -1,5 +1,5 @@
 ---
-title: 用 Prettier 格式化 VS Code 里的代码
+title: VS Code 代码格式化：ESLint（Airbnb 规范）配合 Prettier
 pubDate: 2017-07-17
 categories: ops
 tags: ['工具']

@@ -1,5 +1,5 @@
 ---
-title: 注意力 Attention
+title: 注意力是一种会被劫持的资源：如何保持专注与节奏
 pubDate: 2026-08-07
 description: 注意力是一种宝贵、有限、会钝化且会被劫持的资源。你管理的从来不是意志力，而是节奏与边界。
 author: "Clarence.C"

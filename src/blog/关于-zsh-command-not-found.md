@@ -1,5 +1,5 @@
 ---
-title: "zsh 出现 command not found 怎么办"
+title: "zsh: command not found 怎么办？PATH 要写进 .zshrc"
 pubDate: 2018-07-13
 categories: ops
 tags: ["工具"]

@@ -1,5 +1,5 @@
 ---
-title: "JavaScript 的存储方式"
+title: "从一道赋值面试题看 JavaScript 的堆、栈与引用复制"
 tags: ["JavaScript"]
 categories: "JavaScript"
 pubDate: 2017-09-11

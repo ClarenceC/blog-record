@@ -1,5 +1,5 @@
 ---
-title: 项目中Git 注意的一些规则
+title: 团队项目的 Git 规范：功能分支、rebase 与 Pull Request
 pubDate: 2017-07-19
 categories: ops
 tags: ['Git']

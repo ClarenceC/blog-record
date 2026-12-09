@@ -1,5 +1,5 @@
 ---
-title: JavaScript 安全访问深层属性
+title: 深层属性安全取值：避开 Cannot read property of undefined
 pubDate: 2019-02-04
 tags: ['JavaScript']
 image: 

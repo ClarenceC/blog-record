@@ -1,5 +1,5 @@
 ---
-title: 关于JavaScript的解释执行 与 编译执行的对比
+title: JavaScript 是解释型还是编译型？从编译流程、JIT 到两者区别
 tags: ["JavaScript"]
 categories: "JavaScript"
 pubDate: 2017-09-09

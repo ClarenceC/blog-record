@@ -1,5 +1,5 @@
 ---
-title: JavaScript Object.create vs new Function() 的区别
+title: Object.create 和 new 有什么区别？会不会执行构造函数
 pubDate: 2017-10-14
 categories: JavaScript
 tags: ["JavaScript"]

@@ -1,5 +1,5 @@
 ---
-title: Git 同步远程分支fetch和pull
+title: git fetch 和 git pull 有什么区别？同步远程分支到本地
 pubDate: 2017-08-11
 categories: ops
 tags: ["Git"]

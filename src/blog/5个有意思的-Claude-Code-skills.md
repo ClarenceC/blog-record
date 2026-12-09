@@ -1,5 +1,5 @@
 ---
-title: 5 个有意思的 skills
+title: 实测 5 个 Claude Code Skills：eli5、show-me、retro 等
 pubDate: 2026-08-31
 categories: AI
 tags: ["AI", "Skills"]
