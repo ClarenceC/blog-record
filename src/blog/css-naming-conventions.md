@@ -1,5 +1,5 @@
 ---
-title: 良好的CSS命名规则会让你省上上小时的调试时间
+title: CSS 命名规范：连字符分隔、BEM 与 JavaScript 钩子命名
 tags: ['CSS']
 categoriess: CSS
 comments: true

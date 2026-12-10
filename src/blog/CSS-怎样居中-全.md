@@ -1,5 +1,5 @@
 ---
-title: CSS 怎样居中(全)
+title: CSS 居中大全：水平、垂直与水平垂直居中的常用写法
 pubDate: 2017-08-13
 categories: css
 tags: ['CSS', '居中']

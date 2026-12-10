@@ -1,5 +1,5 @@
 ---
-title: Chrome Devtools 开发者工具简述
+title: Chrome DevTools 面板全解：元素、控制台、网络、性能与内存
 tags: ["工具"]
 categories: JavaScript
 photos: 2018/02/13/chrome-devtools/chrome-devtools-1024x512.png

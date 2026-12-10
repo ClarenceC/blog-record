@@ -1,5 +1,5 @@
 ---
-title: JavaScript构建类的方法总结
+title: JavaScript 怎么模拟类？构造函数、原型与组合继承
 pubDate: 2017-08-17
 categories: JavaScript
 tags: ['JavaScript']

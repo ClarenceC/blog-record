@@ -1,5 +1,5 @@
 ---
-title: JS 循环遍历方法的对比
+title: JS 数组遍历哪种最快？for、forEach、for-of、map 性能对比
 tags: ['JavaScript'] 
 categories: JavaScript
 pubDate: 2017-12-05

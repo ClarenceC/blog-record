@@ -1,6 +1,6 @@
 ---
 layout: _drafts
-title: Zepto.JS 源码的学习
+title: Zepto.js 源码解读：从 $ 入口看模块结构与实现细节
 tags: ['JavaScript']
 categories: JavaScript
 comments: true

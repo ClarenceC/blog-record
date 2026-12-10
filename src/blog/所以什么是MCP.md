@@ -1,5 +1,5 @@
 ---
-title: 所以什么是MCP
+title: MCP 是什么？和 Function Calling、A2A 有什么区别
 pubDate: 2025-04-23
 categories: AI
 tags: ["AI"]
