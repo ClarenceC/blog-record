@@ -269,7 +269,11 @@ const structuredData = {
     opacity: 0.6;
   }
 
-  .markdown pre,
+  .markdown .expressive-code {
+    margin: 20px 10px;
+  }
+
+  .markdown pre:not(.expressive-code pre),
   .markdown .astro-code {
     margin: 20px 10px;
     border: 1px solid var(--color-border);
@@ -301,7 +305,8 @@ const structuredData = {
     .markdown h6,
     .markdown p,
     .markdown blockquote,
-    .markdown pre,
+    .markdown .expressive-code,
+    .markdown pre:not(.expressive-code pre),
     .markdown .astro-code,
     .markdown hr,
     .markdown table {
