@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig, passthroughImageService } from "astro/config";
 import { remarkReadingTime } from "./remark-reading-time.mjs";
+import { codeCardTransformer } from "./src/utils/shiki-code-card.mjs";
 import partytown from "@astrojs/partytown";
 import preact from "@astrojs/preact";
 import sitemap from "@astrojs/sitemap";
@@ -12,13 +13,12 @@ export default defineConfig({
   site: "https://fe2x.cc",
   markdown: {
     shikiConfig: {
-      // Inline colors are off so global.css can follow html.dark,
-      // including when the toggle disagrees with the system theme.
       themes: {
         light: "github-light",
         dark: "github-dark",
       },
       defaultColor: false,
+      transformers: [codeCardTransformer()],
     },
     remarkPlugins: [remarkReadingTime],
   },
