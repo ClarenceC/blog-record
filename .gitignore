@@ -33,3 +33,6 @@ MEDIA.md
 # local agent skills (not part of the site)
 .claude/
 
+# local /media-flow working files: original backup, platform versions (not part of the site)
+drafts/
+
