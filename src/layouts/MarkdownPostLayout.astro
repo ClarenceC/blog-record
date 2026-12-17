@@ -227,8 +227,8 @@ const structuredData = {
     border: 1px solid rgba(158, 158, 158, 0.45);
     border-radius: 8px;
     overflow: hidden;
-    font-size: 15px;
-    line-height: 1.55;
+    font-size: 16px;
+    line-height: 1.6;
   }
 
   .markdown th,
@@ -254,8 +254,26 @@ const structuredData = {
     white-space: nowrap;
   }
 
-  .markdown td:nth-child(2) {
-    white-space: nowrap;
+  .markdown p.img-credit {
+    margin: -8px 10px 18px;
+    color: var(--color-text-muted);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .markdown p.img-credit cite {
+    font-style: normal;
+  }
+
+  .markdown p.img-credit a {
+    color: var(--color-link);
+    font-size: inherit;
+  }
+
+  .markdown p.img-credit a:hover {
+    color: var(--color-link-hover);
   }
 
   /* Inline code in the article is 15px at 60% opacity, with no chip background. */
@@ -397,9 +415,13 @@ const structuredData = {
       width: 100%;
     }
 
-    .markdown td:first-child,
-    .markdown td:nth-child(2) {
+    .markdown td:first-child {
       white-space: normal;
+    }
+
+    .markdown p.img-credit {
+      margin-left: 0;
+      margin-right: 0;
     }
   }
 </style>
