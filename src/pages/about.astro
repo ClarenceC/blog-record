@@ -1,90 +1,145 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { siGithub, siJuejin, siX } from "simple-icons";
+import avatarImage from "../images/avatar.jpg";
+import { SOCIAL } from "../consts";
+import { siteGraphSchema } from "../utils/schema";
 
-const links = [
-  {
-    href: "https://github.com/ClarenceC",
-    label: "GitHub",
-    path: siGithub.path,
-  },
-  {
-    href: "https://juejin.cn/user/3245414054900903",
-    label: "稀土掘金",
-    path: siJuejin.path,
-  },
-  {
-    href: "https://x.com/lockshiver",
-    label: "X",
-    path: siX.path,
-  },
-];
+const stack = ["React", "Vue", "TypeScript", "Java", "Node.js", "AI Agent"];
 ---
 
 <BaseLayout
-  pageTitle="About Me"
-  description="Clarence，写技术，也做业务前端。"
+  pageTitle="关于"
+  description="ClarenceC，十年研发工程师，熟悉 React、Vue、TypeScript、Java、Node.js 等技术。最近在研究 Agent，对 Web3 感兴趣。"
+  structuredData={siteGraphSchema()}
 >
-  <div class="about">
-    <p>
-      ClarenceC 十年研发工程师，熟悉 React、Vue、TypeScript、Java、Node.js 等技术
-    </p>
-    <p>最近在研究 Agent，对 Web3 感兴趣</p>
-    <p>
-      之前在广州的互联网公司工作过，失业状态，可接远程工作。
-    </p>
-    <div class="about-links">
-      {
-        links.map((link) => (
-          <a href={link.href} aria-label={link.label} title={link.label}>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              role="img"
-              aria-hidden="true"
-            >
-              <path d={link.path} />
-            </svg>
-          </a>
-        ))
-      }
+  <div class="wrap about">
+    <div class="about-head">
+      <Image
+        class="about-avatar"
+        src={avatarImage}
+        alt="ClarenceC 头像"
+        width="84"
+        height="84"
+      />
+      <div>
+        <div class="kicker">关于</div>
+        <h1>ClarenceC</h1>
+      </div>
     </div>
+    <div class="bio">
+      <p>ClarenceC，十年研发工程师，熟悉 React、Vue、TypeScript、Java、Node.js 等技术。</p>
+      <p>最近在研究 Agent，对 Web3 感兴趣。</p>
+      <p>之前在广州的互联网公司工作过。</p>
+    </div>
+    <section class="about-sec">
+      <h2>技术栈</h2>
+      <div class="stack">
+        {stack.map((item) => <span>{item}</span>)}
+      </div>
+    </section>
+    <section class="about-sec">
+      <h2>在这些地方找到我</h2>
+      <div class="links">
+        <a href={SOCIAL.github}>GitHub ↗</a>
+        <a href={SOCIAL.x}>X (@lockshiver) ↗</a>
+        <a href={SOCIAL.juejin}>掘金 ↗</a>
+        <a href={SOCIAL.rss}>RSS</a>
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
 <style>
-  .about{
-    max-width: 620px;
-    /* margin: 0 auto; */
-  }
-  .about p + p {
-    margin-top: 1rem;
+  .about {
+    padding: 88px 0 96px;
   }
 
-  .about a {
-    color: var(--color-link);
-  }
-
-  .about a:hover {
-    color: var(--color-link-hover);
-  }
-
-  .about-links {
+  .about-head {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-top: 3rem;
+    gap: 24px;
   }
 
-  .about-links a {
-    display: flex;
-    line-height: 0;
-  }
-
-  .about-links svg {
+  .about-avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--line);
     display: block;
-    fill: currentColor;
+    flex: none;
+  }
+
+  .kicker {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  .about-head h1 {
+    margin: 4px 0 0;
+    font-size: 40px;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .bio {
+    margin-top: 44px;
+    font-size: 17px;
+    line-height: 1.9;
+    color: var(--ink);
+  }
+
+  html.dark .bio {
+    color: var(--ink);
+  }
+
+  .bio p {
+    margin: 0 0 14px;
+  }
+
+  .about-sec {
+    margin-top: 52px;
+    border-top: 1px solid var(--line);
+    padding-top: 32px;
+  }
+
+  .about-sec h2 {
+    margin: 0 0 18px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .stack span {
+    font-size: 13.5px;
+    color: var(--sub);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 12px;
+    line-height: 20px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 15px;
+  }
+
+  .links a {
+    color: var(--ink);
+  }
+
+  .links a:hover {
+    color: var(--sub);
   }
 </style>

@@ -6,7 +6,7 @@ tags: ["AI"]
 image:
   url: ""
   alt: ""
-author: "Clarence.C"
+author: "ClarenceC"
 description: "MCP（Model Context Protocol）是 Anthropic 提出的开放协议，让大模型应用按统一方式连接外部工具和数据。文中说明 Host、Client、Server，并对照 LSP、Function Calling 和 A2A。"
 ---
 

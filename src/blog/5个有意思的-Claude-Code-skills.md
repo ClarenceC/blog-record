@@ -6,7 +6,7 @@ tags: ["AI", "Skills"]
 image:
   url: ""
   alt: ""
-author: "Clarence.C"
+author: "ClarenceC"
 description: 最近 chencc 大佬在 X 上推荐了 5 个 skills，我试了一圈，觉得都挺有意思。它们主要用来提高学习效率和复盘 agent 的使用，正好分享给大家。
 ---
 

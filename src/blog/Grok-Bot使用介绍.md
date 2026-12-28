@@ -6,7 +6,7 @@ tags: ["AI", "工具"]
 image:
   url: ""
   alt: ""
-author: "Clarence.C"
+author: "ClarenceC"
 description: "Grok Bot 部署在云端。你离开电脑，它还能继续干活，并把完成的工作成果交回来。"
 ---
 

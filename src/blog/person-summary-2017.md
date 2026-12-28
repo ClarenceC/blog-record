@@ -6,7 +6,7 @@ tags: ["随笔"]
 image:
   url: "https://images.unsplash.com/photo-1491245338813-c6832976196e?auto=format&fit=crop&w=2100&q=80"
   alt: "2017-summary"
-author: "Clarence.C"
+author: "ClarenceC"
 description: "总感觉时间过得很快,特别是今年,每过一周的时候总希望把时间挽留住,有时候我甚至会停下工作来看看时间,但时间还是很快的流走了,这就剩下了2017年的最后的两三天了."
 ---
 

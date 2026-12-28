@@ -1,12 +1,11 @@
 ---
 import { getCollection, render } from "astro:content";
 import MarkdownPostLayout from "../../layouts/MarkdownPostLayout.astro";
+import { relatedPosts, sortPostsByDate } from "../../utils/posts";
 
 export async function getStaticPaths() {
   // Same order as the blog index: newest first. "下一篇" walks toward older posts.
-  const posts = (await getCollection("blog")).sort(
-    (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
-  );
+  const posts = sortPostsByDate(await getCollection("blog"));
   return posts.map((post, index) => {
     const newer = posts[index - 1];
     const older = posts[index + 1];
@@ -16,12 +15,13 @@ export async function getStaticPaths() {
         post,
         prev: newer ? { id: newer.id, title: newer.data.title } : null,
         next: older ? { id: older.id, title: older.data.title } : null,
+        related: relatedPosts(post, posts),
       },
     };
   });
 }
 
-const { post, prev, next } = Astro.props;
+const { post, prev, next, related } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await render(post);
 ---
 
@@ -32,6 +32,7 @@ const { Content, headings, remarkPluginFrontmatter } = await render(post);
   minutesRead={remarkPluginFrontmatter.minutesRead}
   prev={prev}
   next={next}
+  related={related}
 >
   <Content />
 </MarkdownPostLayout>

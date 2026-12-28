@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  pageTitle="页面不存在"
+  description="这个页面不存在。可以回到首页或文章列表继续阅读。"
+  noindex
+>
+  <div class="wrap missing">
+    <p class="kicker">404</p>
+    <h1>页面不存在</h1>
+    <p class="lede">这个地址没有对应的页面。可以回到首页，或去文章列表继续阅读。</p>
+    <div class="actions">
+      <a class="btn primary" href="/">回到首页</a>
+      <a class="btn ghost" href="/blog/">查看文章</a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .missing {
+    padding: 104px 0 120px;
+  }
+
+  .kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+
+  h1 {
+    margin: 12px 0 0;
+    font-size: 40px;
+    line-height: 1.15;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .lede {
+    margin: 18px 0 0;
+    max-width: 36em;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--sub);
+  }
+
+  .actions {
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .btn.primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .btn.ghost {
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+</style>

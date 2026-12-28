@@ -6,7 +6,7 @@ tags: ["JavaScript"]
 image:
   url: ""
   alt: ""
-author: "Clarence.C"
+author: "ClarenceC"
 description: "Node的类型老是不记得，整理一下以便记忆,注意下面序号也是代表对应的数值"
 ---
 

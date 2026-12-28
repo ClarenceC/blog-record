@@ -6,7 +6,7 @@ tags: ["工具"]
 image:
   url: ""
   alt: ""
-author: "Clarence.C"
+author: "ClarenceC"
 description: "在 oh-my-zsh 里新增命令后出现 command not found。以安装 Arcanist 为例，说明路径要写进 .zshrc，只在 bash 里 export PATH 不会生效。"
 ---
 

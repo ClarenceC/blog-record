@@ -6,7 +6,7 @@ pubDate: 2017-12-05
 image: 
   url: ''
   alt: ''
-author: 'Clarence.C'
+author: 'ClarenceC'
 description: 'JavaScript 发展至今已经发展出多种数组的循环遍历的方法,不同的遍历方法运行起来那个比较快,不同循环方法使用在那些场景,下面将进行比较'
 ---
 

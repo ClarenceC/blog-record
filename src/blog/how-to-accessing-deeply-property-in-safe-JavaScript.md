@@ -5,7 +5,7 @@ tags: ['JavaScript']
 image: 
   url: ''
   alt: ''
-author: 'Clarence.C'
+author: 'ClarenceC'
 description: '在开发的过程中，会经常访问深层 JavaScript 属性，这时如果其中一个属性会有断层， 控制台就会报错出现如下错误。如果一个程序没有兼容深层访问属性的错误，就会在后端一个未知错误的时候会报错，并且难已检测。'
 ---
 
