@@ -8,6 +8,7 @@ image:
   alt: ""
 author: "ClarenceC"
 description: 最近 chencc 又分享了 6 个热度比较高的 skills，覆盖逆向、跨模型审查、Claude API、设计稿、按 spec 并行实现和去 AI 味。
+metaDescription: 6 个高星 Agent Skills 实测，覆盖逆向分流、跨模型审查、Claude API、设计稿、按 spec 并行实现和去 AI 味。
 ---
 
 
