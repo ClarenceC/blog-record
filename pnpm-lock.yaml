@@ -20,15 +20,6 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.7.3
         version: 3.7.3
-      '@fontsource-variable/geist-mono':
-        specifier: ^6.0.1
-        version: 6.0.1
-      '@fontsource-variable/inter':
-        specifier: ^6.0.1
-        version: 6.0.1
-      '@fontsource-variable/noto-sans-sc':
-        specifier: ^6.0.0
-        version: 6.0.0
       '@tailwindcss/vite':
         specifier: ^4.0.15
         version: 4.0.15(vite@6.3.5(@types/node@24.13.3)(jiti@2.4.2)(lightningcss@1.29.2))
@@ -343,15 +334,6 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
-
-  '@fontsource-variable/geist-mono@6.0.1':
-    resolution: {integrity: sha512-Co7agl6kVwqt2vxr8w+FNJ00PeGAwctARJOR4zEVJfQwRxIl88ZZ65CmnUhDABkdnWKF3JLh1hLUYXQCiBc8JA==}
-
-  '@fontsource-variable/inter@6.0.1':
-    resolution: {integrity: sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw==}
-
-  '@fontsource-variable/noto-sans-sc@6.0.0':
-    resolution: {integrity: sha512-7ukq47X81+lp2uwxGYx6dETci1sVB0NifOSPudREu93I00wl4BWDehfxy9s3PKLniLbu/xQefFqWTbbMC8mZrg==}
 
   '@img/sharp-darwin-arm64@0.33.5':
     resolution: {integrity: sha512-UT4p+iz/2H4twwAoLCqfA9UH5pI6DggwKEGuaPy7nCVQ8ZsiY5PIcrRvD1DzuY3qYL07NtIQcWnBSY/heikIFQ==}
@@ -2328,12 +2310,6 @@ snapshots:
 
   '@esbuild/win32-x64@0.25.1':
     optional: true
-
-  '@fontsource-variable/geist-mono@6.0.1': {}
-
-  '@fontsource-variable/inter@6.0.1': {}
-
-  '@fontsource-variable/noto-sans-sc@6.0.0': {}
 
   '@img/sharp-darwin-arm64@0.33.5':
     optionalDependencies:

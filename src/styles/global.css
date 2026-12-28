@@ -1,7 +1,4 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter/wght.css";
-@import "@fontsource-variable/noto-sans-sc/wght.css";
-@import "@fontsource-variable/geist-mono/wght.css";
 
 /* Make Tailwind's `dark:` variant follow html.dark class (set by ThemeIcon.astro)
    instead of the default @media (prefers-color-scheme: dark). */
@@ -21,10 +18,11 @@
   --content-width: 840px;
   --header-height: 64px;
   --font-sans:
-    "Inter Variable", "Noto Sans SC Variable", "Noto Sans CJK SC",
-    -apple-system, "PingFang SC", sans-serif;
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono:
-    "Geist Mono Variable", "Noto Sans SC Variable", ui-monospace, monospace;
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
 
   /* Compatibility aliases used by remaining markdown/code styles. */
   --color-bg: var(--bg);
@@ -75,7 +73,6 @@ body {
   font-size: 16px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
-  font-feature-settings: "cv11", "ss01", "tnum";
 }
 
 a {
