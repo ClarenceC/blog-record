@@ -1,43 +1,23 @@
 ---
-import Social from "./Social.astro";
-const platform = "github";
-const username = "withastro";
-const author = "ClarenceC";
 ---
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2027 ClarenceC</span>
+  </div>
+</footer>
 
 <style>
   footer {
-    height: 12.5rem;
-    background: var(--color-footer);
+    border-top: 1px solid var(--line);
+    background: var(--bg);
   }
-  .content {
+
+  .foot {
+    height: 76px;
     display: flex;
-    flex-direction: column;
-    margin: auto;
-    padding: 1.5rem;
-    max-width: 64rem;
-    font-size: 12px;
-    color: var(--color-footer-text);
+    align-items: center;
+    font-size: 13px;
+    color: var(--muted);
   }
 </style>
-
-<footer>
-  <div class="content">
-    <div class="mt-2">
-      <p>
-        Copyright © {new Date().getFullYear()} All Rights Reserved.
-      </p>
-    </div>
-    <div class="mt-2">
-      Powered by <a href="https://astro.build" class="text-[var(--color-footer-link)]">
-        Astro
-      </a> & Designed by {author}
-    </div>
-    <div className="mt-2">{/* <FaUser /> | <FaRegEye /> */}</div>
-    {
-      /*<Social platform="twitter" username="astrodotbuild" />
-    <Social platform="github" username="withastro" />
-    <Social platform="youtube" username="astrodotbuild" />*/
-    }
-  </div>
-</footer>

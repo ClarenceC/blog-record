@@ -24,7 +24,9 @@ export default defineConfig({
   },
   integrations: [
     preact(),
-    sitemap(),
+    sitemap({
+      filter: (page) => !new URL(page).pathname.startsWith("/tags"),
+    }),
     partytown({
       config: {
         forward: ["dataLayer.push"],

@@ -1,14 +1,142 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import BlogList from "../components/BlogList.astro";
+import PostRow from "../components/PostRow.astro";
+import { sortPostsByDate } from "../utils/posts";
+import { siteGraphSchema } from "../utils/schema";
 
-const recentPosts = (await getCollection("blog"))
-  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
-  .slice(0, 5);
+const posts = sortPostsByDate(await getCollection("blog"));
+const recentPosts = posts.slice(0, 5);
 ---
 
-<BaseLayout>
-  <h1 class="font-medium">最新文章</h1>
-  <BlogList posts={recentPosts} />
+<BaseLayout structuredData={siteGraphSchema()}>
+  <div class="wrap">
+    <div class="hero">
+      <h1>ClarenceC</h1>
+      <p class="l1">十年全栈研发，现在专注 AI Agent 工程与实用工具。</p>
+      <p class="l2">把想法做成能跑起来的产品，也持续输出技术文章与最新 AI 内容。</p>
+      <div class="actions">
+        <a class="btn primary" href="/blog/">阅读文章 <span>→</span></a>
+        <a class="btn ghost" href="/about/">关于我</a>
+      </div>
+    </div>
+    <section class="block">
+      <div class="sec-head">
+        <h2>近期精选</h2>
+        <span class="label">AI Agent 与近期思考</span>
+      </div>
+      <div class="list">
+        {recentPosts.map((post) => <PostRow post={post} />)}
+      </div>
+      <div class="all">
+        <a href="/blog/">查看全部 {posts.length} 篇文章 →</a>
+        <span class="hint">含 2017–2020 前端技术归档</span>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .hero {
+    padding: 104px 0 88px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: 52px;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+
+  .hero .l1 {
+    margin: 22px 0 0;
+    font-size: 21px;
+    line-height: 1.6;
+    color: var(--ink);
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+
+  .hero .l2 {
+    margin: 6px 0 0;
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--sub);
+  }
+
+  .actions {
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .btn.primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .btn.primary span {
+    opacity: 0.7;
+  }
+
+  .btn.ghost {
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  .block {
+    border-top: 1px solid var(--line);
+    padding: 56px 0 72px;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .all {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 26px;
+    flex-wrap: wrap;
+  }
+
+  .all a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .all .hint {
+    font-size: 13px;
+    color: var(--faint);
+  }
+
+  @media (max-width: 720px) {
+    .hero {
+      padding: 64px 0 56px;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+    }
+
+    .hero .l1 {
+      font-size: 18px;
+    }
+  }
+</style>

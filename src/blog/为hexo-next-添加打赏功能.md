@@ -6,7 +6,7 @@ tags: ['工具']
 image: 
   url: ''
   alt: ''
-author: 'Clarence.C'
+author: 'ClarenceC'
 description: '其实如果你是next 主题的话,添加next自带打赏功能并不难的,官网也是有介绍,需要在**主题配置文件**中填入微信和支付宝收款二维码图片地址 即可开启该功能.'
 ---
 

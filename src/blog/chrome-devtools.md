@@ -8,7 +8,7 @@ comments: true
 image:
   url: ""
   alt: ""
-author: "Clarence.C"
+author: "ClarenceC"
 description: "现在做显示设备适配越来越复杂了,不单只要调试Web端设置还得要兼容手持端各尺寸的手持端设备"
 ---
 

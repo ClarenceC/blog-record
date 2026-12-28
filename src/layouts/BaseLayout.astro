@@ -3,7 +3,6 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
 
-// Analytics
 import GA from "../components/analytics/GA.astro";
 import { SITE } from "../consts";
 
@@ -12,8 +11,6 @@ const {
   description = SITE.description,
   image,
   noindex = false,
-  showHeading = true,
-  narrow = false,
   ogType = "website",
   publishedTime,
   author,
@@ -23,8 +20,7 @@ const {
 
 const resolvedDescription = description.trim() || SITE.description;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).href;
-const hasCustomImage = Boolean(image);
-const ogImage = new URL(image || "/apple-touch-icon.png", Astro.site).href;
+const ogImage = new URL(image || SITE.ogImage, Astro.site).href;
 const resolvedTitle = pageTitle ? `${pageTitle} · ${SITE.name}` : SITE.title;
 const rssURL = new URL("/rss.xml", Astro.site).href;
 const structuredDataJson = structuredData
@@ -35,6 +31,18 @@ const structuredDataJson = structuredData
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      (function () {
+        try {
+          var override = localStorage.getItem("themeOverride");
+          var dark =
+            override === "dark" ||
+            (override !== "light" &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
@@ -55,6 +63,8 @@ const structuredDataJson = structuredData
     <meta property="og:title" content={resolvedTitle} />
     <meta property="og:description" content={resolvedDescription} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={pageTitle || SITE.title} />
     {
       publishedTime && (
@@ -64,10 +74,7 @@ const structuredDataJson = structuredData
     {author && <meta property="article:author" content={author} />}
     {tags.map((tag: string) => <meta property="article:tag" content={tag} />)}
 
-    <meta
-      name="twitter:card"
-      content={hasCustomImage ? "summary_large_image" : "summary"}
-    />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={resolvedTitle} />
     <meta name="twitter:description" content={resolvedDescription} />
     <meta name="twitter:image" content={ogImage} />
@@ -94,15 +101,9 @@ const structuredDataJson = structuredData
   </head>
   <body>
     <Header />
-    <main class:list={["w-full", { "main-narrow": narrow }]}>
-      <section>
-        {showHeading && pageTitle && <h1 class="font-medium">{pageTitle}</h1>}
-        <slot />
-      </section>
+    <main>
+      <slot />
     </main>
     <Footer />
-    <script>
-      import "../scripts/menu.js";
-    </script>
   </body>
 </html>

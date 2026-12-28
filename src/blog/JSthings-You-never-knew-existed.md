@@ -9,7 +9,7 @@ image:
   url: ""
   # url: "/JSthings-You-never-knew-existed/clem-onojeghuo-200300.jpg"
   alt: ""
-author: "Clarence.C"
+author: "ClarenceC"
 description: "我已经看过了全部的 MDN 文档及其它 JS API 文档发现很少有说明使用这些JS功能的文档，所以列出这样的一个列表把有用你所不知道JS功能列出来。"
 ---
 

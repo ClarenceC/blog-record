@@ -1,79 +1,81 @@
 ---
-import { Image } from "astro:assets";
-import avatorImage from "../images/avatar.jpg";
 import Navigation from "./Navigation.astro";
 import ThemeIcon from "./ThemeIcon.astro";
-
 import GithubSvg from "../images/svg/github.astro";
+import { SOCIAL } from "../consts";
 ---
 
-<style>
-  header {
-    height: 4.6875rem;
-    width: 100%;
-    background: var(--color-header);
-    display: flex;
-    align-items: center;
-  }
-  .content {
-    max-width: 64rem;
-    margin: auto;
-    padding: 0px 1.5rem 0px 1.5rem;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .header-actions,
-  .header-tools {
-    display: flex;
-    align-items: center;
-  }
-  .header-tools {
-    gap: 0.75rem;
-    margin-inline-start: 0.75rem;
-  }
-  @media (max-width: 767px) {
-    /* The menu button has 0.625rem of inner padding around its icon, so only
-       0.125rem of margin is left to make the visible gap equal to the 0.75rem
-       gap between the tool icons. */
-    .header-tools {
-      margin-inline-start: 0.125rem;
-    }
-  }
-  .github-link {
-    display: flex;
-    align-items: center;
-    color: var(--color-header-text);
-  }
-</style>
-
 <header>
-  <div class="content">
-    <div class="my-auto">
-      <a href="/">
-        <Image
-          class="rounded-full"
-          src={avatorImage}
-          alt="返回 fe2x 首页"
-          width="36"
-          height="36"
-          loading="eager"
-        />
-      </a>
-    </div>
-    <div class="header-actions">
+  <div class="wrap nav">
+    <a class="brand" href="/">fe2x</a>
+    <div class="nav-right">
       <Navigation />
-      <div class="header-tools">
-        <ThemeIcon />
-        <a
-          class="github-link"
-          href="https://github.com/ClarenceC"
-          aria-label="GitHub"
-        >
-          <GithubSvg />
-        </a>
-      </div>
+      <span class="nav-sep"></span>
+      <ThemeIcon />
+      <a class="icon-btn" href={SOCIAL.github} aria-label="GitHub">
+        <GithubSvg />
+      </a>
     </div>
   </div>
 </header>
+
+<style>
+  header {
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+
+  .nav {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .nav-sep {
+    width: 1px;
+    height: 16px;
+    background: var(--line);
+    margin: 0 10px;
+  }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--sub);
+    border-radius: 6px;
+  }
+
+  .icon-btn :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .icon-btn:hover {
+    color: var(--ink);
+  }
+
+  @media (max-width: 640px) {
+    .nav-sep {
+      margin: 0 4px;
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+import { formatDate } from "../utils/date";
+import type { BlogPost } from "../utils/posts";
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+---
+
+<a class="post-row" href={`/posts/${post.id}/`}>
+  <time class="date" datetime={formatDate(post.data.pubDate)}>
+    {formatDate(post.data.pubDate)}
+  </time>
+  <span class="title">{post.data.title}</span>
+  <span class="tags">
+    {post.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+  </span>
+</a>

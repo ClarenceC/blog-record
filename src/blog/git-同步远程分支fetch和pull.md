@@ -6,7 +6,7 @@ tags: ["Git"]
 image:
   url: ""
   alt: ""
-author: "Clarence.C"
+author: "ClarenceC"
 description: "在项目开始变得复杂的过程中,分支就会变得越来越多了,怎样管理好本地和远程分支成为一个很重要的事情."
 ---
 

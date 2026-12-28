@@ -1,18 +1,17 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { formatDate } from "../../utils/date";
+import PostRow from "../../components/PostRow.astro";
+import { sortPostsByDate } from "../../utils/posts";
 
 export async function getStaticPaths() {
   const allPosts = await getCollection("blog");
   const uniqueTags = [
-    ...new Set(allPosts.map((post: any) => post.data.tags).flat()),
+    ...new Set(allPosts.map((post) => post.data.tags).flat()),
   ];
 
   return uniqueTags.map((tag) => {
-    const filteredPosts = allPosts.filter((post: any) =>
-      post.data.tags.includes(tag),
-    );
+    const filteredPosts = allPosts.filter((post) => post.data.tags.includes(tag));
     return {
       params: { tag },
       props: { posts: filteredPosts },
@@ -22,88 +21,41 @@ export async function getStaticPaths() {
 
 const { tag } = Astro.params;
 const { posts } = Astro.props;
-const sortedPosts = [...posts].sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
-);
+const sortedPosts = sortPostsByDate(posts);
 ---
 
-<BaseLayout pageTitle={tag} noindex>
-  <p class="tag-count">{sortedPosts.length} 篇</p>
-  <ul class="tag-posts">
-    {
-      sortedPosts.map((post) => (
-        <li>
-          <a href={`/posts/${post.id}`}>
-            <h2>{post.data.title}</h2>
-            <time datetime={post.data.pubDate.toISOString().slice(0, 10)}>
-              {formatDate(post.data.pubDate)}
-            </time>
-            {post.data.description && <p>{post.data.description}</p>}
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+<BaseLayout
+  pageTitle={tag}
+  description={`标签「${tag}」下的文章。`}
+  noindex
+>
+  <div class="wrap tag-page">
+    <div class="page-head">
+      <h1>{tag}</h1>
+      <p>{sortedPosts.length} 篇</p>
+    </div>
+    <div class="list">
+      {sortedPosts.map((post) => <PostRow post={post} />)}
+    </div>
+  </div>
 </BaseLayout>
 
 <style>
-  .tag-count {
-    margin: 0 0 2.25rem;
-    color: var(--color-text-muted);
-    font-size: 0.875rem;
-    line-height: 1.4;
+  .tag-page {
+    padding: 72px 0 96px;
   }
 
-  .tag-posts {
-    max-width: 64rem;
+  .page-head h1 {
     margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .tag-posts li + li {
-    border-top: 1px solid var(--color-border);
-  }
-
-  .tag-posts a {
-    display: block;
-    padding: 1.35rem 0 1.5rem;
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .tag-posts li:first-child a {
-    padding-top: 0;
-  }
-
-  .tag-posts h2 {
-    margin: 0;
-    color: var(--color-heading);
-    font-size: 1.375rem;
+    font-size: 32px;
+    line-height: 1.2;
     font-weight: 600;
-    line-height: 1.35;
+    letter-spacing: -0.03em;
   }
 
-  .tag-posts a:hover h2 {
-    color: var(--color-link);
-  }
-
-  .tag-posts a:focus-visible {
-    outline: 2px solid var(--color-link);
-    outline-offset: 4px;
-  }
-
-  .tag-posts time {
-    display: block;
-    margin-top: 0.4rem;
-    color: var(--color-text-muted);
-    font-size: 0.8125rem;
-  }
-
-  .tag-posts p {
-    margin: 0.7rem 0 0;
-    color: var(--color-text);
-    font-size: 0.9375rem;
-    line-height: 1.65;
+  .page-head p {
+    margin: 10px 0 28px;
+    font-size: 14px;
+    color: var(--muted);
   }
 </style>

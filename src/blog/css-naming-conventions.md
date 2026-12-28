@@ -7,7 +7,7 @@ pubDate: 2018-01-28
 image: 
   url: 'https://cdn-images-1.medium.com/max/2000/1*YunI3ChUVMlpmFzo75FczQ.png'
   alt: 'name css'
-author: 'Clarence.C'
+author: 'ClarenceC'
 description: '我已经听很多开发者说他们不喜欢CSS。在我的经验来说，造成这样的原因，不是因为要花额外的时间去学CSS。'
 ---
   

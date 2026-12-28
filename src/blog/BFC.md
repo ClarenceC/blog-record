@@ -6,7 +6,7 @@ tags: ["CSS"]
 image:
   url: ""
   alt: ""
-author: "Clarence.C"
+author: "ClarenceC"
 description: "BFC (Block Formatting Context)是块格式化上下文"
 ---
 

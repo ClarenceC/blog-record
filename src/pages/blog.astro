@@ -1,16 +1,119 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import BlogList from "../components/BlogList.astro";
+import PostRow from "../components/PostRow.astro";
+import {
+  groupPostsByYear,
+  isRecentPost,
+  sortPostsByDate,
+} from "../utils/posts";
 
-const posts = (await getCollection("blog")).sort(
-  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
-);
+const posts = sortPostsByDate(await getCollection("blog"));
+const recentPosts = posts.filter(isRecentPost);
+const archivePosts = posts.filter((post) => !isRecentPost(post));
+const archiveYears = groupPostsByYear(archivePosts);
 ---
 
 <BaseLayout
-  pageTitle="博客"
-  description="fe2x 的全部文章，按发布时间从新到旧排列。"
+  pageTitle="文章"
+  description="fe2x 的全部文章。近期文章在前，2017–2020 早期前端归档按年排列。"
 >
-  <BlogList posts={posts} />
+  <div class="wrap">
+    <div class="page-head">
+      <h1>文章</h1>
+      <p>共 {posts.length} 篇</p>
+    </div>
+    <section class="block">
+      <div class="sec-head">
+        <h2>近期文章</h2>
+        <span class="label">2025–2026 · {recentPosts.length} 篇</span>
+      </div>
+      <div class="list">
+        {recentPosts.map((post) => <PostRow post={post} />)}
+      </div>
+    </section>
+    <section class="block archive last" id="archive">
+      <div class="sec-head">
+        <h2>早期前端归档</h2>
+        <span class="label">2017–2020 的前端笔记 · {archivePosts.length} 篇</span>
+      </div>
+      {
+        archiveYears.map(({ year, posts: yearPosts }) => (
+          <>
+            <div class="year">
+              <span class="y">{year}</span>
+              <span class="n">{yearPosts.length} 篇</span>
+            </div>
+            <div class="list">
+              {yearPosts.map((post) => (
+                <PostRow post={post} />
+              ))}
+            </div>
+          </>
+        ))
+      }
+    </section>
+  </div>
 </BaseLayout>
+
+<style>
+  .page-head {
+    padding: 72px 0 8px;
+  }
+
+  .page-head h1 {
+    margin: 0;
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .page-head p {
+    margin: 10px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .block {
+    padding: 48px 0 8px;
+  }
+
+  .block + .block {
+    margin-top: 28px;
+    padding-top: 48px;
+  }
+
+  .block.last {
+    padding-bottom: 72px;
+  }
+
+  .year {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 28px 0 2px;
+    padding-bottom: 8px;
+  }
+
+  .year:first-of-type {
+    margin-top: 18px;
+  }
+
+  .year .y {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+
+  .year .n {
+    font-size: 12.5px;
+    color: var(--faint);
+  }
+
+  .archive :global(.post-row) {
+    min-height: 56px;
+    padding: 14px 0;
+  }
+</style>

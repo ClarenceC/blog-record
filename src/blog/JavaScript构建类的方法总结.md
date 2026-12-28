@@ -6,7 +6,7 @@ tags: ['JavaScript']
 image: 
   url: ''
   alt: ''
-author: 'Clarence.C'
+author: 'ClarenceC'
 description: 'JavaScript 语言是不支持"类"的, 但是可以用一些其它的方法,模拟出"类"'
 ---
 

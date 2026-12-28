@@ -6,8 +6,9 @@ tags: ["AI", "Skills"]
 image:
   url: ""
   alt: ""
-author: "Clarence.C"
+author: "ClarenceC"
 description: 最近 chencc 大佬在 X 上推荐了 5 个 skills，我试了一圈，觉得都挺有意思。它们主要用来提高学习效率和复盘 agent 的使用，正好分享给大家。
+metaDescription: 实测 eli5、show-me、retro 等 5 个 Claude Code Skills，看它们怎样提高学习效率，以及怎样复盘一次 agent 使用。
 ---
 
 
